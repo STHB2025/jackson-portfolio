@@ -1,0 +1,16 @@
+/* Subtle light and depth within the existing paper and green palette. */
+.home-hero {
+  background: radial-gradient(ellipse at 84% 25%, #e2e8da 0, transparent 48%),
+    radial-gradient(ellipse at 15% 0%, #faf7ef 0, transparent 55%), var(--paper);
+}
+.home-hero .hero-art-wrap { filter: drop-shadow(0 16px 24px rgba(24,42,40,.09)); }
+.home-hero .hero-art-wrap img { max-width: 100%; }
+.button { border-radius: 7px; }
+.project-card-art { border-radius: 14px; }
+.project-card-link .project-card-art { transition: box-shadow .22s ease; }
+.project-card-link:hover .project-card-art { box-shadow: 0 12px 25px rgba(24,42,40,.13); }
+.prototype-section { background: radial-gradient(ellipse at 90% 0%, #30473e, transparent 48%), #182a28; }
+.community-section { background: radial-gradient(ellipse at 90% 0%, #e4e9dd, transparent 48%), #f4f1eb; }
+@media (prefers-reduced-motion: reduce) {
+  .project-card-link .project-card-art { transition: none; }
+}
