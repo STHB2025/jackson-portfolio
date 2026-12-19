@@ -3,6 +3,8 @@ import BaseLayout from '../components/BaseLayout.astro';
 import ProjectArtwork from '../components/ProjectArtwork.astro';
 import HomepagePortfolioSections from '../components/HomepagePortfolioSections.astro';
 import WebDevelopmentOffer from '../components/WebDevelopmentOffer.astro';
+import WelcomePresentation from '../components/WelcomePresentation.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
 import { profile } from '../data/site';
 import { sitePath } from '../utils/site-path';
 ---
@@ -14,16 +16,25 @@ import { sitePath } from '../utils/site-path';
   </section>
   <section class="intro-band"><span class="eyebrow">WEBSITE DESIGN & DEVELOPMENT</span><p>A professional website should make it easy for customers to <strong>understand your services and take the next step.</strong></p><a href="#web-services" class="round-arrow" aria-label="Explore web development services">↘</a></section>
   <WebDevelopmentOffer />
+  <WelcomePresentation />
+  <ProjectShowcase />
   <HomepagePortfolioSections>
     <section slot="after-templates" class="complementary-work" aria-labelledby="complementary-title"><div><span class="eyebrow">COMPLEMENTARY CAPABILITIES</span><h2 id="complementary-title">Support around<br/><em>the main offer.</em></h2><p>Depending on the project, I can also contribute practical support in these areas.</p></div><ul><li><b>Brand development & promotional design</b><span>Clearer visual communication for a business or initiative.</span></li><li><b>Digital business support</b><span>Practical help with online presence and customer pathways.</span></li><li><b>Business development & partnerships</b><span>Relationship building, opportunity development and collaboration.</span></li><li><b>Practical technology & AI solutions</b><span>Exploration and implementation shaped around a real need.</span></li></ul></section>
   </HomepagePortfolioSections>
   <section class="home-bridge"><div class="bridge-visual"><ProjectArtwork kind="wall" /></div><div class="bridge-copy"><span class="eyebrow">A SERVICE-FIRST APPROACH</span><h2>Good websites<br/><em>start with listening.</em></h2><p>More than 16 years across hospitality and operations shaped how I think about trust, clear communication and the small details that make an experience work.</p><a class="text-link" href={sitePath('/about/')}>Learn about my approach <i>↗</i></a></div></section>
+  <section class="international-note" aria-labelledby="international-title"><span class="eyebrow">BUSINESS DEVELOPMENT EXPLORATION</span><h2 id="international-title">South Africa–Libya connections</h2><p>Exploring trade and distribution opportunities between South Africa and Libya. This is an area of business development exploration.</p><a class="text-link" href={sitePath('/contact/#professional-opportunities')}>Discuss an opportunity <i>↗</i></a></section>
   <section class="home-pathways" aria-label="Choose how to connect"><article><span class="eyebrow">FOR BUSINESSES</span><h2>Have a project<br/><em>to move forward?</em></h2><p>For website development, branding, digital support and business growth projects.</p><a class="button button-dark" href={sitePath('/contact/#project-enquiry')}>Request a Project Consultation <span>↗</span></a></article><article id="professional-opportunities"><span class="eyebrow">FOR PROFESSIONAL OPPORTUNITIES</span><h2>Let’s discuss<br/><em>what could connect.</em></h2><p>For employment, strategic partnerships, technology initiatives, collaborations and community-impact opportunities.</p><a class="button button-light" href={`mailto:${profile.email}?subject=${encodeURIComponent('Professional opportunity')}`}>Discuss an Opportunity <span>↗</span></a></article></section>
 </BaseLayout>
 
 <style>
   .home-work-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
   @media (max-width: 760px) { .home-work-links { gap: 18px; } }
+</style>
+
+<style>
+  .international-note { padding: clamp(48px,7vw,90px) var(--pad); background: radial-gradient(ellipse at 90% 15%, #d9e1d2, transparent 55%), #f4f1eb; }
+  .international-note h2 { font: 500 clamp(30px,4vw,52px)/1.12 var(--display); letter-spacing: -.055em; margin: 14px 0; }
+  .international-note p { max-width: 650px; color: #59665f; }
 </style>
 
 <style>

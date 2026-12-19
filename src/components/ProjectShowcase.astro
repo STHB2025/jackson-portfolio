@@ -1,0 +1,55 @@
+---
+import projects from '../data/projects.json';
+import { sitePath } from '../utils/site-path';
+const featured = ['senior-tech-hub','dazzle-home-services','the-wall-fitter','arno-deep','tech-tips-africa','payguard-prototype'].map(slug => projects.find(p => p.slug === slug)).filter(Boolean);
+---
+<section class="showcase" aria-labelledby="showcase-title" data-showcase>
+  <div class="showcase-head"><div><span class="eyebrow">SELECTED WORK</span><h2 id="showcase-title">Explore the projects.</h2></div>
+  <div class="showcase-controls"><button type="button" data-back aria-label="Previous projects">←</button><button type="button" data-forward aria-label="Next projects">→</button></div></div>
+  <div class="showcase-track" tabindex="0" aria-label="Project cards">
+    {featured.map(project => project && <article class="showcase-card">
+      <a href={sitePath(`/work/${project.slug}/`)}>
+        <div class="showcase-image">{project.brandLogo ? <img src={sitePath(project.brandLogo.src)} alt={project.brandLogo.alt} loading="lazy" decoding="async" /> : <span>{project.title}</span>}</div>
+        <div class="showcase-copy"><span class="eyebrow">{project.projectType}</span><h3>{project.title} <i>↗</i></h3><p>{project.summary}</p></div>
+      </a>
+    </article>)}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach(root => {
+    const track = root.querySelector<HTMLElement>('.showcase-track')!;
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    const forward = root.querySelector<HTMLButtonElement>('[data-forward]')!;
+    const update = () => {
+      back.disabled = track.scrollLeft <= 2;
+      forward.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    const move = (direction: number) => {
+      const card = track.firstElementChild as HTMLElement;
+      track.scrollBy({left: direction * (card.offsetWidth + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+    back.addEventListener('click', () => move(-1));
+    forward.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, {passive:true});
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>
+<style>
+  .showcase { padding: clamp(55px,8vw,100px) var(--pad); background: radial-gradient(ellipse at 90% 0%,#e1e7d9,transparent 48%),#ebe7df; }
+  .showcase-head { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:26px; }
+  h2 { font:500 clamp(32px,4vw,54px)/1.1 var(--display); letter-spacing:-.06em; margin:12px 0 0; }
+  .showcase-controls { display:flex; gap:8px; }
+  button { width:44px; height:44px; border:1px solid #879389; border-radius:50%; background:#f4f1eb; color:#182a28; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  .showcase-track { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 16px; }
+  .showcase-card { flex:0 0 min(340px,85%); min-width:0; scroll-snap-align:start; border:1px solid #d4d0c7; border-radius:16px; overflow:hidden; background:#f4f1eb; box-shadow:0 8px 22px #182a2812; }
+  .showcase-card a { display:block; height:100%; }
+  .showcase-image { height:150px; display:grid; place-items:center; padding:22px; background:linear-gradient(145deg,#fff,#dce3d6); }
+  .showcase-image img { max-width:100%; max-height:105px; object-fit:contain; }
+  .showcase-copy { padding:20px; }
+  h3 { font:600 23px/1.2 var(--display); letter-spacing:-.04em; margin:8px 0; }
+  h3 i { font-style:normal; color:var(--orange); }
+  p { font-size:15px; line-height:1.6; color:#59665f; margin:0; }
+  a:focus-visible, button:focus-visible, .showcase-track:focus-visible { outline:3px solid #345448; outline-offset:2px; }
+</style>

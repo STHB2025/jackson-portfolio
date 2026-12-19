@@ -1,0 +1,60 @@
+---
+import { sitePath } from '../utils/site-path';
+const scenes = [
+  { image: '/images/jackson/portrait.webp', alt: 'Portrait of Innocent Jackson', title: 'Innocent Jackson', text: 'Business development, technology and hospitality.' },
+  { image: '/images/projects/dazzle-home-services/logo.webp', alt: 'Dazzle Home Services logo', title: 'Building businesses', text: 'Website design, brand support and practical business development.' },
+  { image: '/images/projects/arno-deep/design-services.webp', alt: 'Arno Deep design services visual', title: 'Connecting technology', text: 'Explore digital projects and creative business work.' },
+  { image: '/images/projects/senior-tech-hub/digital-confidence.webp', alt: 'Digital learning support', title: 'Creating opportunities', text: 'Senior Tech Hub makes everyday technology easier to understand.' },
+  { image: '/images/jackson/portrait.webp', alt: 'Portrait of Innocent Jackson', title: 'Hospitality and service', text: 'Experience in guest relations and hospitality operations.' },
+  { image: '/images/projects/tech-tips-africa/logo.webp', alt: 'Tech Tips Africa logo', title: 'Explore the work', text: 'Discover the projects and get in touch to discuss an opportunity.' },
+];
+---
+<section class="welcome" aria-labelledby="welcome-title" data-presentation>
+  <div class="welcome-heading"><span class="eyebrow">A SHORT INTRODUCTION · 42 SECONDS</span><h2 id="welcome-title">Meet Jackson</h2></div>
+  <div class="welcome-stage">
+    {scenes.map((scene, i) => <div class="welcome-scene" data-scene hidden={i !== 0}>
+      <img src={sitePath(scene.image)} alt={scene.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+      <div class="scene-caption"><strong>{scene.title}</strong><p>{scene.text}</p></div>
+    </div>)}
+  </div>
+  <div class="play-controls"><button type="button" data-play>Play introduction</button><button type="button" data-prev aria-label="Previous scene">←</button><button type="button" data-next aria-label="Next scene">→</button><span data-counter aria-live="polite">1 / 6</span></div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-presentation]').forEach(root => {
+    const scenes = [...root.querySelectorAll<HTMLElement>('[data-scene]')];
+    const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const counter = root.querySelector<HTMLElement>('[data-counter]')!;
+    let index = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const show = (n: number) => {
+      index = (n + scenes.length) % scenes.length;
+      scenes.forEach((scene, i) => { scene.hidden = i !== index; });
+      counter.textContent = `${index + 1} / ${scenes.length}`;
+    };
+    const pause = () => { clearInterval(timer); timer = undefined; play.textContent = 'Play introduction'; };
+    play.addEventListener('click', () => {
+      if (timer) { pause(); return; }
+      if (index === scenes.length - 1) show(0);
+      play.textContent = 'Pause introduction';
+      timer = setInterval(() => { if (index === scenes.length - 1) { pause(); return; } show(index + 1); }, 7000);
+    });
+    root.querySelector('[data-prev]')?.addEventListener('click', () => { pause(); show(index - 1); });
+    root.querySelector('[data-next]')?.addEventListener('click', () => { pause(); show(index + 1); });
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', pause);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  });
+</script>
+<style>
+  .welcome { padding: clamp(50px,7vw,95px) var(--pad); background: radial-gradient(ellipse at 90% 10%, #d9e1d2, transparent 52%), #e9e6de; }
+  .welcome h2 { font: 500 clamp(32px,4vw,54px)/1.1 var(--display); letter-spacing: -.06em; margin: 14px 0 24px; }
+  .welcome-stage { background: #182a28; color: #f4f1eb; border-radius: 18px; overflow: hidden; }
+  .welcome-scene:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; min-height: 280px; align-items: center; }
+  .welcome-scene img { display: block; width: 100%; height: clamp(220px,32vw,420px); object-fit: contain; background: #242b29; }
+  .scene-caption { padding: clamp(24px,5vw,70px); }
+  .scene-caption strong { font: 500 clamp(28px,4vw,52px)/1.1 var(--display); letter-spacing: -.05em; }
+  .scene-caption p { color: #d0d6ce; }
+  .play-controls { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .play-controls button { border: 1px solid #68776e; color: #182a28; background: #f4f1eb; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+  .play-controls span { font: 12px var(--mono); }
+  @media(max-width: 700px) { .welcome-scene:not([hidden]) { grid-template-columns: 1fr; } .scene-caption { padding: 20px; } }
+</style>
