@@ -171,6 +171,22 @@
     "nextOpportunity":"Clarify the project's scope, activities and potential partners before describing operational progress."
   },
   {
+    "slug": "tradeguard",
+    "title": "TradeGuard",
+    "portfolioCategory": "business-development",
+    "projectType": "Developing project",
+    "category": "Trade Technology",
+    "status": "In Development",
+    "featured": false,
+    "summary": "A developing project exploring compliance and trade technology.",
+    "approach": "The project is in development. Completed work and remaining phases have not yet been documented for this portfolio.",
+    "deliverables": [],
+    "capabilities": [],
+    "evidence": [],
+    "visual": "trade",
+    "nextOpportunity": "Confirm completed deliverables and development milestones before publishing further details."
+  },
+  {
     "slug": "payguard-prototype",
     "title": "PayGuard Prototype",
     "portfolioCategory": "prototypes-experiments",

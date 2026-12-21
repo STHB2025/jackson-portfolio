@@ -6,13 +6,15 @@ import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 import { profile } from '../data/site';
 import { sitePath } from '../utils/site-path';
-const { title = 'Jackson — Business Development · Technology · Hospitality', description = profile.headline, active = '', socialImage = '/images/social/og-default.png' } = Astro.props;
+import { portfolioStructuredData } from '../data/structured-data';
+const { title = 'Innocent Jackson — Business Development · Technology · Hospitality', description = profile.headline, active = '', socialImage = '/images/social/og-default.png', noindex = false } = Astro.props;
 const siteUrl = import.meta.env.PUBLIC_SITE_URL || Astro.site?.toString();
 const routePath = Astro.url.pathname.startsWith(import.meta.env.BASE_URL)
   ? Astro.url.pathname.slice(import.meta.env.BASE_URL.length) || '/'
   : Astro.url.pathname;
-const canonicalUrl = siteUrl ? new URL(sitePath(routePath), siteUrl).toString() : undefined;
+const canonicalUrl = siteUrl && !noindex ? new URL(sitePath(routePath), siteUrl).toString() : undefined;
 const socialImageUrl = siteUrl ? new URL(sitePath(socialImage), siteUrl).toString() : undefined;
+const structuredData = JSON.stringify(portfolioStructuredData(canonicalUrl)).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -21,11 +23,13 @@ const socialImageUrl = siteUrl ? new URL(sitePath(socialImage), siteUrl).toStrin
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f1eb" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content="Jackson Web Development Portfolio" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}{socialImageUrl && <><meta property="og:image" content={socialImageUrl} /><meta property="og:image:type" content="image/png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Jackson — Professional websites for small businesses and startups in South Africa" /></>}
-    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />{socialImageUrl && <><meta name="twitter:image" content={socialImageUrl} /><meta name="twitter:image:alt" content="Jackson — Professional websites for small businesses and startups in South Africa" /></>}
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Innocent Jackson Professional Portfolio" /><meta property="og:title" content={title} /><meta property="og:description" content={description} />{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}{socialImageUrl && <><meta property="og:image" content={socialImageUrl} /><meta property="og:image:type" content="image/png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Innocent Jackson — professional portfolio" /></>}
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />{socialImageUrl && <><meta name="twitter:image" content={socialImageUrl} /><meta name="twitter:image:alt" content="Innocent Jackson — professional portfolio" /></>}
     <title>{title}</title>
+    <script type="application/ld+json" set:html={structuredData} is:inline></script>
   </head>
   <body><SiteHeader active={active} /><main id="main"><slot /></main><SiteFooter />
     <script>

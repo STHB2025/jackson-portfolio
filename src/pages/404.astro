@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { sitePath } from '../utils/site-path';
+---
+<BaseLayout title="Page not found | Innocent Jackson" description="This portfolio page could not be found." noindex>
+  <section class="section">
+    <span class="eyebrow">404 · PAGE NOT FOUND</span>
+    <h1>That page is unavailable.</h1>
+    <p>Return to the portfolio or browse the project directory.</p>
+    <a class="button button-dark" href={sitePath('/')}>Portfolio home <span>↗</span></a>
+    <a class="quiet-link" href={sitePath('/work/')}>Browse work <span>↗</span></a>
+  </section>
+</BaseLayout>

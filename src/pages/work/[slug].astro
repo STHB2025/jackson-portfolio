@@ -11,7 +11,7 @@ const contactProject = ['arno-deep', 'the-wall-fitter'].includes(project.slug);
 const projectContact = `mailto:${profile.email}?subject=${encodeURIComponent(`${project.title} enquiry`)}`;
 const hasWebsiteFeatures = Boolean(project.websiteFeatures?.length);
 ---
-<BaseLayout title={`${project.title} — Case study | Jackson`} description={project.summary} active="/work/">
+<BaseLayout title={`${project.title} — Case study | Innocent Jackson`} description={project.summary} active="/work/">
   <article class="case-study">
     <header class="case-hero">
       <div class="case-topline"><a href={sitePath('/work/')}>← All work</a><span>CASE STUDY · {project.category.toUpperCase()}</span></div>

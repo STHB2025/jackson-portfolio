@@ -10,7 +10,7 @@ const scenes = [
 ];
 ---
 <section class="welcome" aria-labelledby="welcome-title" data-presentation>
-  <div class="welcome-heading"><span class="eyebrow">A SHORT INTRODUCTION · 42 SECONDS</span><h2 id="welcome-title">Meet Jackson</h2></div>
+  <div class="welcome-heading"><span class="eyebrow">A SHORT INTRODUCTION · 42 SECONDS</span><h2 id="welcome-title">Meet Innocent Jackson</h2></div>
   <div class="welcome-stage">
     {scenes.map((scene, i) => <div class="welcome-scene" data-scene hidden={i !== 0}>
       <img src={sitePath(scene.image)} alt={scene.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />

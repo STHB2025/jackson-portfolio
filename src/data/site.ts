@@ -2,9 +2,9 @@ export const profile = {
   name: 'Jackson',
   fullName: 'Innocent Jackson',
   location: 'Cape Town, South Africa',
-  headline: 'Business development, technology and hospitality experience focused on building useful ideas and practical impact.',
+  headline: 'Entrepreneur | Business Development Strategist | Technology Advocate',
   positioning: 'Business Development · Technology · Hospitality · Entrepreneurship',
-  bio: 'I am a Cape Town-based professional working across business development, technology, hospitality and entrepreneurship. My background in service and operations shapes a practical, people-first approach to building businesses, connecting technology and creating useful opportunities.',
+  bio: 'Innocent Jackson is a Cape Town-based entrepreneur, business development strategist and technology advocate. His work brings together website development, business partnerships, digital inclusion and hospitality operations.',
   email: 'innoemailbox@gmail.com',
   whatsapp: '+27 81 338 4873',
   linkedin: 'https://www.linkedin.com/in/innocent-jackson',
@@ -40,6 +40,7 @@ export const webDevelopmentSteps = [
 ];
 
 export const experience = [
+  { role: 'International hospitality assignment', company: 'Creative Hospitality Services', dates: 'November–December 2026', detail: 'Tripoli Summit, Tripoli, Libya. Food and beverage supervisory support, service-team coordination and hospitality operations in an international event setting. Lancaster Hotel was noted as accommodation on arrival.' },
   { role: 'Operational Support', company: 'KP Prop', dates: 'December 2025 – February 2026', detail: 'Customer communication, operational coordination, issue resolution and service delivery.' },
   { role: 'Concierge', company: 'Fluent Living', dates: 'July 2025 – December 2025', detail: 'Guest requests, service coordination and resident and visitor support.' },
   { role: 'Duty Manager', company: 'Holiday Inn Express Cape Town', dates: 'March 2019 – March 2024', detail: 'Guest relations, hotel operations, guest recovery, front office support, night operations, reporting and team support.' },
