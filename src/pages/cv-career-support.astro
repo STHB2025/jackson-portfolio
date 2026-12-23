@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import CareerEnquiry from '../components/CareerEnquiry.astro';
+import CareerSample from '../components/CareerSample.astro';
+import { careerServices, careerSamples, cruisePortals } from '../data/career-support';
+import { sitePath } from '../utils/site-path';
+---
+<BaseLayout title="CV Writing & Career Application Support | Innocent Jackson" description="CV writing, ATS-friendly formatting, cover letters and career application support for hospitality, hotel and cruise ship roles." active="/cv-career-support/">
+  <section class="page-hero career-hero">
+    <div class="page-hero-copy">
+      <span class="eyebrow">CAREER APPLICATION SUPPORT</span>
+      <h1>Professional CVs.<br/><em>Stronger Applications.</em><br/>Better Opportunities.</h1>
+      <p>I help job seekers present their experience, skills and professional strengths through well-structured, ATS-friendly CVs, tailored application letters and practical job application support.</p>
+      <a class="button button-dark" href="#cv-enquiry">Request CV Assistance <span>↗</span></a>
+    </div>
+    <div class="document-mark" aria-hidden="true"><span>CURRICULUM VITAE</span><div></div><div></div><div></div><i>CAREER PRESENTATION</i></div>
+  </section>
+  <section class="section service-section" aria-labelledby="services-title">
+    <div><span class="eyebrow">WHAT I OFFER</span><h2 id="services-title">Career support<br/><em>that fits the role.</em></h2><p>Choose support for your CV, professional profile or application materials.</p></div>
+    <ul class="service-list">{careerServices.map((service, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{service}</li>)}</ul>
+  </section>
+  <section class="section sample-section" aria-labelledby="samples-title">
+    <div class="section-heading"><div><span class="eyebrow">SAMPLE PORTFOLIO</span><h2 id="samples-title">CV presentation<br/><em>in practice.</em></h2></div><p>These previews use anonymised information. Select a preview to read the full sample.</p></div>
+    <div class="sample-grid">{careerSamples.map(sample => <article class="sample-card" id={sample.slug}>
+      <details>
+        <summary>
+          <div class="sample-preview" aria-hidden="true"><div><span>CURRICULUM VITAE</span><b>{sample.title}</b><i></i><i></i><i></i></div></div>
+          <div class="sample-info"><span class="eyebrow">{sample.category}</span><h3>{sample.title}</h3><span class="view-sample">View anonymised CV ↗</span></div>
+        </summary>
+        <CareerSample sample={sample} />
+      </details>
+    </article>)}</div>
+  </section>
+  <section class="section cruise-section" aria-labelledby="cruise-title">
+    <div><span class="eyebrow">CRUISE EMPLOYMENT</span><h2 id="cruise-title">Prepare for<br/><em>shipboard applications.</em></h2><p>I help candidates identify relevant opportunities and prepare role-specific CVs and cover letters. Support includes guidance on using recruitment portals, applying through listed hiring partners and following up on applications.</p></div>
+    <div><h3>Official career resources</h3><ul>{cruisePortals.map(portal => <li><a href={portal.href} target="_blank" rel="noopener noreferrer">{portal.name} <span aria-hidden="true">↗</span></a></li>)}</ul>
+      <p class="cruise-note">I provide application guidance. I am not an authorised recruitment agency and cannot guarantee employment.</p>
+    </div>
+  </section>
+  <CareerEnquiry />
+</BaseLayout>
+<style>
+  .career-hero { background:radial-gradient(ellipse at 85% 20%,#dce5d8,transparent 48%),#f4f1eb; gap:24px; }
+  .career-hero h1 { font-size:clamp(35px,4.5vw,64px); }
+  .career-hero .button { margin-top:15px; }
+  .document-mark { width:min(75%,290px); min-height:330px; justify-self:center; padding:30px; background:#f9f7f1; border:1px solid #c5cbbd; border-radius:10px; box-shadow:0 20px 45px #182a2824; transform:rotate(3deg); }
+  .document-mark span, .document-mark i { font:11px var(--mono); color:#345448; letter-spacing:.08em; }
+  .document-mark div { height:9px; margin:20px 0; background:#d9dfd2; border-radius:3px; }
+  .document-mark div:nth-of-type(2) { width:78%; }
+  .document-mark div:nth-of-type(3) { width:60%; }
+  .document-mark i { display:block; margin-top:48px; font-style:normal; }
+  .service-section, .cruise-section { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,7vw,90px); }
+  .service-section p, .cruise-section p, .section-heading p { max-width:570px; color:#59665f; }
+  .service-list, .cruise-section ul { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .service-list li, .cruise-section li { display:flex; gap:16px; padding:13px 0; border-bottom:1px solid var(--line); }
+  .service-list span { font:12px var(--mono); color:#59665f; padding-top:5px; }
+  .sample-section { background:#ebe7df; }
+  .sample-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:start; }
+  .sample-card { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#f4f1eb; }
+  .sample-preview { height:230px; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at center,#dbe4d5,#cbd5c8); }
+  .sample-preview > div { width:170px; height:195px; padding:18px; background:white; box-shadow:0 8px 22px #182a2824; transform:translateY(18px) rotate(-3deg); }
+  .sample-preview span, .sample-preview b { display:block; color:#345448; }
+  .sample-preview span { font:9px var(--mono); }
+  .sample-preview b { font:600 16px/1.2 var(--display); margin:12px 0; }
+  .sample-preview i { display:block; height:5px; margin:9px 0; background:#dce2d7; }
+  .sample-info { padding:22px; }
+  .sample-info h3 { margin:8px 0 16px; font:600 24px/1.2 var(--display); }
+  summary { cursor:pointer; font-weight:700; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary:focus-visible { outline:3px solid #345448; outline-offset:-4px; }
+  .view-sample { color:#345448; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+  details[open] .view-sample { text-decoration:none; }
+  details[open] .view-sample::after { content:' · Select to close'; }
+  summary span, .cruise-section a span { color:var(--orange); }
+  .cruise-section a { text-decoration:underline; text-underline-offset:3px; }
+  .cruise-note { font-size:14px; }
+  @media(max-width:760px) {
+    .career-hero { gap:30px; }
+    .document-mark { display:none; }
+    .service-section, .cruise-section, .sample-grid { grid-template-columns:1fr; }
+  }
+  @media(prefers-reduced-motion:reduce) { .document-mark, .sample-preview > div { transform:none; } }
+</style>

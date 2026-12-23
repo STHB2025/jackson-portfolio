@@ -1,0 +1,22 @@
+---
+const { sample } = Astro.props;
+---
+<article class="sample-document" aria-label="Anonymised CV sample">
+  <div class="sample-heading"><span>CURRICULUM VITAE</span><h2>{sample.title}</h2></div>
+  <section><h3>Professional profile</h3><p>{sample.profile}</p></section>
+  <section><h3>Core skills</h3><ul>{sample.skills.map((skill) => <li>{skill}</li>)}</ul></section>
+  <section><h3>Experience</h3>{sample.experience.map((job) => <div class="sample-job"><strong>{job.role}</strong><span>{job.period}</span><p>{job.detail}</p></div>)}</section>
+  <section><h3>Education</h3><p>{sample.education}</p></section>
+</article>
+<style>
+  .sample-document { background:#fff; color:#243331; padding:clamp(22px,5vw,56px); border:1px solid #d4d0c7; box-shadow:0 12px 30px #182a2812; }
+  .sample-heading { border-bottom:2px solid #345448; padding-bottom:16px; }
+  .sample-heading span { font:11px var(--mono); letter-spacing:.1em; color:#59665f; }
+  h2 { font:600 clamp(24px,3vw,38px)/1.15 var(--display); letter-spacing:-.04em; margin:8px 0 0; }
+  section { margin-top:20px; }
+  h3 { font:700 15px/1.4 var(--display); color:#345448; margin:0 0 7px; }
+  p, ul { font-size:15px; line-height:1.55; margin:0; }
+  ul { padding-left:20px; }
+  .sample-job { margin:12px 0; }
+  .sample-job span { float:right; font:12px var(--mono); color:#59665f; }
+</style>

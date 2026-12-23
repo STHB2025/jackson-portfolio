@@ -4,7 +4,7 @@ import { sitePath } from '../utils/site-path';
 
 const routes = [
   '/', '/about/', '/work/', '/design-and-digital/', '/hospitality/', '/technology/',
-  '/business-development/', '/thought-leadership/', '/resources/', '/contact/',
+  '/business-development/', '/thought-leadership/', '/resources/', '/contact/', '/cv-career-support/',
   ...projects.map((project) => `/work/${project.slug}/`),
 ];
 

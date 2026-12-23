@@ -19,6 +19,7 @@ export const navigation = [
   { label: 'Business development', href: '/business-development/' },
   { label: 'Thought leadership', href: '/thought-leadership/' },
   { label: 'Resources', href: '/resources/' },
+  { label: 'CV support', href: '/cv-career-support/' },
 ];
 
 export const webServices = [
