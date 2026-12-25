@@ -26,3 +26,33 @@
   .mobile-nav li { border-bottom: 1px solid var(--line); }
   .mobile-nav a { display: flex; justify-content: space-between; padding: 13px 0; font-size: 16px; }
 }
+
+/* Give the homepage artwork a single quiet, dimensional focal point. */
+.home-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 32%, rgba(213, 223, 203, .88), transparent 36%),
+    radial-gradient(ellipse at 9% 4%, rgba(255, 255, 255, .72), transparent 48%),
+    linear-gradient(125deg, #f4f1eb 0%, #f0eee7 56%, #e8ece3 100%);
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(118deg, transparent 49%, rgba(255, 255, 255, .22) 70%, transparent 100%);
+}
+.home-hero .hero-art-wrap { perspective: 1400px; transform-style: preserve-3d; }
+.home-hero .hero-art-wrap > .art--hub { border: 1px solid rgba(255, 255, 255, .55); box-shadow: 0 28px 58px rgba(24, 42, 40, .12), inset 0 1px rgba(255, 255, 255, .38); }
+.home-hero .art-hub-card {
+  transform: rotateY(-5deg) rotateX(2deg) rotate(-2deg) translateZ(14px);
+  box-shadow: 0 22px 42px rgba(37, 55, 46, .16), 0 2px 5px rgba(37, 55, 46, .08);
+}
+.home-hero .art-hub-orbit { border-color: rgba(113, 137, 119, .62); }
+.home-hero .orbit-two { border-color: rgba(153, 166, 145, .62); }
+
+@media (max-width: 900px) {
+  .home-hero .hero-art-wrap { perspective: none; }
+  .home-hero .art-hub-card { transform: rotate(-1.2deg); }
+}
