@@ -12,6 +12,7 @@ export const profile = {
 
 export const navigation = [
   { label: 'About', href: '/about/' },
+  { label: 'Learning', href: '/learning/' },
   { label: 'Web services', href: '/#web-services' },
   { label: 'Work', href: '/work/' },
   { label: 'Hospitality', href: '/hospitality/' },
@@ -52,16 +53,4 @@ export const experience = [
   { role: 'Food Server', company: "Marcello's Bistro", dates: 'October 2008 – February 2010', detail: 'Food and beverage service, event hosting, stocktaking, hygiene and team support.' },
   { role: 'Food Server', company: 'Pigalle', dates: 'March 2008 – August 2008', detail: 'Fine dining service, event setup, guest engagement and wine pairing service.' },
   { role: 'Cash Desk Personnel', company: 'Emerald Resort & Casino', dates: 'June 2007 – February 2008', detail: 'Cash handling, banking transactions, customer service and financial administration.' },
-];
-
-export const education = [
-  'Diploma in Hospitality Management — Alison, 2023',
-  'Executive MBA – Business Administration & Management — Quantic School of Business and Technology, 2024',
-  'Canva — Graphic Design Essentials, 23 March 2025',
-  'Canva — AI in the Classroom, 19 March 2025',
-  "International Computer Driver's Licence (ICDL)",
-  'Certificate in Computer Skills — Appeltech Communication & Computer Training College',
-  'Inbound & Outbound Call Centre Certificate — Appeltech Communication & Computer Training College',
-  'Cambridge O Level Education',
-  'Barista and coffee training',
 ];
